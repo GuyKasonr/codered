@@ -1,0 +1,34 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // The `url` field should not be here anymore
+}
+
+model User {
+  id         String   @id @default(uuid())
+  name       String?
+  age        Int?
+  gender     String?
+  pictureUrl String?
+  createdAt  DateTime @default(now())
+
+  sos        SOS[]    // One-to-many relation with SOS
+}
+
+model SOS {
+  id        String   @id @default(uuid())
+  userId    String
+  message   String?
+  latitude  Float
+  longitude Float
+  active    Boolean  @default(true)
+  timestamp DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id]) // Many-to-one relation with User
+}
+
